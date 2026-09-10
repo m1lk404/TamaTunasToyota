@@ -53,11 +53,24 @@ $("#car-image").src = car.image;
 $("#car-image").alt = car.name;
 $(".showcase__controls p").innerHTML = "<b>01</b> Geser atau gunakan panah untuk mengganti unit";
 
-const canonicalBase = (siteMeta?.baseUrl || window.location.origin || "https://tamatunastoyota.pages.dev").replace(/\/$/, "");
+const canonicalBase = (siteMeta?.baseUrl || window.location.origin || "https://dealertoyotabandung.pages.dev").replace(/\/$/, "");
 const canonicalUrl = `${canonicalBase}/`;
 const seoTitle = `${siteMeta.title} | ${salesInfo.branch}`;
 const seoDescription = siteMeta.description;
-const seoKeywords = [...new Set((siteMeta.keywords || []).concat([salesInfo.name, salesInfo.branch, "Toyota Kiaracondong", "promo Toyota Bandung"]))].join(", ");
+const seoKeywords = [...new Set((siteMeta.keywords || []).concat([
+  salesInfo.name,
+  salesInfo.branch,
+  "Toyota Kiaracondong",
+  "promo Toyota Bandung",
+  "dealer mobil Toyota",
+  "kredit mobil",
+  "mobil Bandung",
+  "Toyota",
+  "Bandung",
+  "mobil",
+  "Tunas",
+  "dealer",
+]))].join(", ");
 
 document.title = seoTitle;
 setMetaTag("description", seoDescription, "name");
