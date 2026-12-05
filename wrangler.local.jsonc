@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tama-tunas-toyota-local",
+  "compatibility_date": "2026-11-20",
+  "d1_databases": [
+    {
+      "binding": "dealertoyotabandungDB",
+      "database_name": "tama-tunas-toyota-reviews",
+      "database_id": "00000000000000000000000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "dealertoyotabandungBucket",
+      "bucket_name": "tama-tunas-toyota-review-photos"
+    }
+  ]
+}

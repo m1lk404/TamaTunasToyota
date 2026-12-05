@@ -1,0 +1,26 @@
+{
+  "name": "tama-tunas-toyota",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.23.5"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-local.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test --test-concurrency=1",
+    "test:e2e": "node --test tests/pages-e2e.test.js",
+    "test:r2:staging": "node scripts/qa-r2-staging.mjs",
+    "audit:r2:staging": "node scripts/r2-inventory-staging.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply tama-tunas-toyota-reviews --local --config wrangler.local.jsonc",
+    "db:seed:local": "node scripts/seed-local.mjs",
+    "db:backup:staging": "node scripts/backup-staging.mjs",
+    "db:migrate:staging": "node scripts/migrate-staging.mjs",
+    "db:seed:staging": "node scripts/seed-staging.mjs",
+    "deploy:staging": "node scripts/deploy-staging.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1",
+    "wrangler": "^4.165.0"
+  }
+}

@@ -72,14 +72,30 @@ fetch("./data/official-specifications.json")
     const sourceUrl = product?.sourceUrl || officialPage?.url;
     specTitle.textContent = car?.name || requestedModel || "Toyota";
     specType.textContent = requestedType || car?.unitName || "Spesifikasi teknis resmi";
-    document.title = `${specTitle.textContent} | Tama Tunas Toyota`;
+    const pageTitle = `Spesifikasi ${specTitle.textContent} | Tama Tunas Toyota`;
+    const pageDescription = product
+      ? `Lihat ringkasan spesifikasi resmi ${specTitle.textContent}${requestedType ? ` ${requestedType}` : ""} dari Tama Tunas Toyota Kiaracondong.`
+      : `Informasi spesifikasi ${specTitle.textContent} belum tersedia pada dataset lokal. Buka sumber resmi Toyota untuk detail terbaru.`;
+    document.title = pageTitle;
+    setMetaTag("description", pageDescription);
+    setMetaTag("og:title", pageTitle, "property");
+    setMetaTag("og:description", pageDescription, "property");
+    setMetaTag("twitter:title", pageTitle);
+    setMetaTag("twitter:description", pageDescription);
     if (product) {
       specIntro.textContent = "Ringkasan teknis unit yang dirangkum dari sumber resmi Toyota Astra Motor.";
       specStatus.textContent = `Tipe terverifikasi: ${product.availableTypes.length} · Diambil ${data.capturedAt}`;
+      const canonical = new URL("./spec.html", window.location.href);
+      canonical.searchParams.set("model", car?.model || requestedModel);
+      if (requestedType) canonical.searchParams.set("type", requestedType);
+      setCanonicalLink(canonical.href);
+      setMetaTag("robots", "index,follow");
       renderSpecifications(product);
     } else {
       specIntro.textContent = "Halaman spesifikasi pribadi Tama Tunas Toyota. Detail teknis resmi untuk model ini belum tersedia di dataset terverifikasi kami.";
       specStatus.textContent = "Data teknis belum tersedia di dataset lokal";
+      setCanonicalLink(new URL("./spec.html", window.location.href).href);
+      setMetaTag("robots", "noindex,follow");
       sections.innerHTML = `<article class="spec-empty"><strong>Spesifikasi sedang diperbarui</strong><p>Silakan buka sumber resmi Toyota untuk detail terbaru model ini.</p></article>`;
     }
     if (sourceUrl) {
@@ -88,8 +104,10 @@ fetch("./data/official-specifications.json")
       sourceLink.hidden = true;
     }
   })
-  .catch(() => {
+  .catch((error) => {
+    console.error("Official specification data could not be loaded.", error);
     specTitle.textContent = requestedModel || "Spesifikasi Toyota";
     specIntro.textContent = "Data spesifikasi belum dapat dimuat. Silakan kembali ke showroom dan coba lagi.";
     specStatus.textContent = "Data tidak tersedia";
+    setMetaTag("robots", "noindex,follow");
   });

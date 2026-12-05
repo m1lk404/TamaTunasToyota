@@ -1,0 +1,47 @@
+name: Deploy Staging Preview
+
+on:
+  push:
+    branches:
+      - staging
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: pages-staging-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Prepare isolated staging config
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from "node:fs/promises";
+
+          const config = JSON.parse(await readFile("wrangler.staging.example.jsonc", "utf8"));
+          config.d1_databases[0].database_id = "84fb019b-3827-4386-b8e9-f26e8e5e5125";
+          config.vars.TURNSTILE_ALLOWED_HOSTNAMES = "staging.tama-tunas-toyota-staging.pages.dev";
+          await writeFile("wrangler.staging.jsonc", JSON.stringify(config, null, 2));
+          NODE
+      - name: Deploy Preview only
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CONFIRM_STAGING_DEPLOY: tama-tunas-toyota-staging
+          STAGING_D1_ID: 84fb019b-3827-4386-b8e9-f26e8e5e5125
+        run: npm run deploy:staging

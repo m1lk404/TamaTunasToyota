@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" />
+    <title>Moderasi Ulasan | Tama Tunas Toyota</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body class="admin-page">
+    <header class="nav-shell admin-nav">
+      <a class="wordmark" href="./"><span class="wordmark__symbol" aria-hidden="true">T</span><span><b>Tama Tunas Toyota</b><small>Moderasi ulasan</small></span></a>
+      <a class="nav-back" href="./">Kembali ke showroom <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="admin-main">
+      <section class="admin-heading">
+        <p class="kicker"><span class="kicker__line"></span> ADMINISTRASI / ULASAN</p>
+        <h1>Antrean<br /><i>moderasi.</i></h1>
+        <p>Ulasan dan foto pelanggan hanya dapat diakses melalui autentikasi admin. Tinjau isi serta persetujuan sebelum menerbitkan.</p>
+      </section>
+      <section class="admin-catalog" aria-labelledby="catalog-admin-title">
+        <div class="admin-queue__top">
+          <div><p class="kicker">02 / MANAJEMEN KONTEN</p><h2 id="catalog-admin-title">Ringkasan &amp; katalog</h2><p id="catalog-admin-status" role="status">Memuat ringkasan...</p></div>
+        </div>
+        <div class="admin-summary" id="admin-summary">
+          <article><span>Ulasan</span><strong id="summary-reviews">—</strong></article>
+          <article><span>Menunggu</span><strong id="summary-pending">—</strong></article>
+          <article><span>Kendaraan</span><strong id="summary-vehicles">—</strong></article>
+          <article><span>Promo aktif</span><strong id="summary-promotions">—</strong></article>
+        </div>
+        <div class="admin-catalog__grid">
+          <form class="admin-editor" id="vehicle-editor">
+            <h3>Tambah kendaraan</h3>
+            <label>ID unit<input name="id" required maxlength="80" placeholder="contoh-avanza" /></label>
+            <label>Model<input name="model" required maxlength="100" /></label>
+            <label>Nama tampil<input name="name" required maxlength="100" /></label>
+            <label>Nama unit WA<input name="unitName" required maxlength="140" /></label>
+            <label>Tag<input name="tag" required maxlength="140" /></label>
+            <label>Path gambar<input name="image" required maxlength="300" /></label>
+            <label>URL sumber<input name="sourceUrl" required maxlength="500" /></label>
+            <div class="admin-editor__actions"><button type="submit">Tambah unit</button></div>
+          </form>
+          <form class="admin-editor" id="pricelist-editor">
+            <h3>Tambah pricelist model</h3>
+            <label>Model<input name="model" required maxlength="100" /></label>
+            <label>Tipe &amp; harga JSON<textarea name="types" required rows="8" placeholder='[{"name":"Contoh G","automatic":"250.000.000"}]'></textarea></label>
+            <label>Pembaruan<input name="updatedAt" maxlength="20" value="2026" /></label>
+            <div class="admin-editor__actions"><button type="submit">Tambah pricelist</button></div>
+          </form>
+          <form class="admin-editor" id="promotion-editor">
+            <h3>Tambah promo</h3>
+            <label>Judul<input name="title" required maxlength="160" /></label>
+            <label>Deskripsi<textarea name="description" required rows="5"></textarea></label>
+            <label>Path gambar (opsional)<input name="image" maxlength="300" /></label>
+            <label>Mulai<input name="startsAt" type="datetime-local" /></label>
+            <label>Berakhir<input name="endsAt" type="datetime-local" /></label>
+            <div class="admin-editor__actions"><button type="submit">Tambah promo</button></div>
+          </form>
+          <form class="admin-editor" id="settings-editor">
+            <h3>Pengaturan website</h3>
+            <label>Kunci<select name="key"><option value="sales">sales</option><option value="site_meta">site_meta</option></select></label>
+            <label>Object JSON<textarea name="value" required rows="10" placeholder='{"name":"Tama Tunas Toyota"}'></textarea></label>
+            <div class="admin-editor__actions"><button type="submit">Simpan pengaturan</button></div>
+          </form>
+        </div>
+      </section>
+      <section class="admin-queue" aria-labelledby="queue-title">
+        <div class="admin-queue__top">
+          <div><h2 id="queue-title">Ulasan masuk</h2><p id="admin-totals">Memuat status antrean...</p></div>
+          <label>Filter status<select id="review-status-filter"><option value="pending">Menunggu</option><option value="approved">Disetujui</option><option value="rejected">Ditolak</option><option value="all">Semua</option></select></label>
+        </div>
+        <p id="admin-status" role="status" aria-live="polite">Memeriksa akses admin...</p>
+        <div class="admin-review-list" id="admin-review-list"></div>
+      </section>
+    </main>
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>

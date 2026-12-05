@@ -1,0 +1,10 @@
+# Use a real local keypair for development, or the official test pair in testing mode.
+TURNSTILE_MODE=development
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET=
+TURNSTILE_ALLOWED_HOSTNAMES=localhost,127.0.0.1
+UPLOAD_TOKEN_SECRET=replace-this-with-a-random-secret-at-least-32-characters
+RATE_LIMIT_SALT=replace-this-with-a-different-random-secret
+CF_ACCESS_TEAM_DOMAIN=your-team.cloudflareaccess.com
+CF_ACCESS_AUD=configure-this-in-cloudflare-access
+ADMIN_EMAILS=admin@example.com

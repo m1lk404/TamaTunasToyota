@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tama-tunas-toyota-staging",
+  "compatibility_date": "2026-11-20",
+  "pages_build_output_dir": ".",
+  "d1_databases": [
+    {
+      "binding": "dealertoyotabandungDB",
+      "database_name": "tama-tunas-toyota-staging",
+      "database_id": "REPLACE_WITH_STAGING_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "dealertoyotabandungBucket",
+      "bucket_name": "tama-tunas-toyota-review-photos-staging"
+    }
+  ],
+  "vars": {
+    "TURNSTILE_MODE": "staging",
+    "TURNSTILE_ALLOWED_HOSTNAMES": "staging.example.com"
+  }
+}

@@ -12,7 +12,7 @@ export const siteConfig = {
     name: "Tama Tunas Toyota",
     dealer: "Toyota Tunas",
     branch: "Tunas Toyota Kiaracondong",
-    address: "Jalan Jendral Jl. Ibrahim Adjie No.47, Kb. Kangkung, Kec. Kiaracondong, Kota Bandung, Jawa Barat 40272",
+    address: "Jl. Ibrahim Adjie No.47, Kb. Kangkung, Kec. Kiaracondong, Kota Bandung, Jawa Barat 40272",
     googleMapsUrl: "https://maps.google.com/?cid=8670978462842920528",
     whatsappNumber: "6287817305398", // Format internasional tanpa '+' atau '0'
     profilePicture: "image/profile_me.jpg", // Path foto profil (Coming Soon / Placeholder)
@@ -48,14 +48,14 @@ export const siteConfig = {
       "Toyota Calya",
       "Toyota Alphard",
     ],
-    image: "assets/wwwtoyotaastracoid_product_kijang-innova-zenix-hybrid-ev/sP9vTp7b1TP41L0EVGIWegCvDlRFwTfbQcNtXXEp.jpg",
+    image: "assets/wwwtoyotaastracoid_product_kijang-innova-zenix-hybrid-ev/ungDNqMlv9cy85ECTT1uNuK5tsjC10Kv3gIxdXEf.jpg",
   },
 
   // ==========================================
   // 3. KATALOG MOBIL & INTERACTIVE HOTSPOTS (TIPE TERTINGGI)
   // ==========================================
   cars: [
-    { id: "zenix-hybrid", model: "Innova Zenix", name: "Zenix Hybrid EV", unitName: "Innova Zenix 2.0 Q HV Modelista CVT TSS", tag: "Hybrid EV / Premium MPV", image: "assets/wwwtoyotaastracoid_product_kijang-innova-zenix-hybrid-ev/sP9vTp7b1TP41L0EVGIWegCvDlRFwTfbQcNtXXEp.jpg", sourceUrl: "https://www.toyota.astra.co.id/product/kijang-innova-zenix-hybrid-ev", hotspots: [
+    { id: "zenix-hybrid", model: "Innova Zenix", name: "Zenix Hybrid EV", unitName: "Innova Zenix 2.0 Q HV Modelista CVT TSS", tag: "Hybrid EV / Premium MPV", image: "assets/wwwtoyotaastracoid_product_kijang-innova-zenix-hybrid-ev/ungDNqMlv9cy85ECTT1uNuK5tsjC10Kv3gIxdXEf.jpg", sourceUrl: "https://www.toyota.astra.co.id/product/kijang-innova-zenix-hybrid-ev", hotspots: [
       { id: "tss-radar", title: "Toyota Safety Sense 3.0", description: "Teknologi keselamatan aktif untuk membantu menjaga kewaspadaan di perjalanan.", position: { top: "52%", left: "72%" } },
       { id: "alloy-wheel", title: "Premium Alloy Wheel", description: "Velg premium yang menegaskan karakter Zenix Hybrid EV.", position: { top: "72%", left: "64%" } },
       { id: "panoramic-roof", title: "Panoramic View Monitor", description: "Pandangan sekitar kendaraan untuk membantu manuver lebih percaya diri.", position: { top: "25%", left: "45%" } },
@@ -133,6 +133,9 @@ export const siteConfig = {
           break;
         case "feature":
           text = `Halo ${salesName}, saya mau tanya lebih rinci mengenai fitur *${payload.nameFeature}* pada *${payload.nameUnit}*. Apakah unit ready stock di Tunas Kiaracondong?`;
+          break;
+        case "promo":
+          text = `Halo ${salesName}, saya ingin menanyakan detail promo *${payload.namePromo}* di Tunas Toyota Kiaracondong. Mohon info periode, syarat, dan ketersediaan terbaru.`;
           break;
         case "general":
         default:

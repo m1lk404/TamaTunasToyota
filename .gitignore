@@ -19,6 +19,11 @@ Thumbs.db
 coverage/
 dist/
 build/
+node_modules/
+.wrangler/
+.dev.vars
+/wrangler.staging.jsonc
+/wrangler.production.jsonc
 
 # Workspace-local shell and agent configuration; never deploy these files
 /.bash_profile
