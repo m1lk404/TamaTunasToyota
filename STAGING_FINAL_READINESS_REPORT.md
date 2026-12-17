@@ -1,6 +1,6 @@
 # Staging Final Readiness Report
 
-**Last updated:** 2026-12-17 (Deployment 95ebcb58 verification)
+**Last updated:** 2026-12-17 (Deployment de477cdd verification)
 **Status:** **BLOCKED — HUMAN INTERACTION REQUIRED** — Deployment Preview terbaru berhasil untuk commit `4551b0116795a460fbcb2ba6bb44a101c8b5ae1c` (`4551b01`) dan dapat diakses sebagai deployment URL serta staging alias. Workflow run 50060713634, attempt 1, lulus install/check/unit-test dan Deploy Preview only. Semua pemeriksaan mandiri kini lulus. Firefox Original profile dapat membuka Cloudflare Dashboard dan dikonfirmasi menggunakan Account ID staging, tetapi browser menuju `staging.tama-tunas-toyota-staging.pages.dev/admin.html` mencapai alur resmi Cloudflare Access dan meminta login email. Live acceptance review/photo/admin tetap memerlukan satu autentikasi manusia yang sah; tidak ada cookie atau credential yang dicopy. GitHub repository secret metadata masih menampilkan `CLOUDFLARE_API_TOKEN` dan `CLOUDFLARE_ACCOUNT_ID` dengan timestamp 9 Desember 2026; replacement Cloudflare token belum terverifikasi tersimpan. Keputusan: **BLOCKED — HUMAN INTERACTION REQUIRED**, bukan STAGING READY.
 
 ## Deployment and live staging verification — 2026-12-17
@@ -10,7 +10,7 @@
 - Commit pushed to branch `staging`: `4551b0116795a460fbcb2ba6bb44a101c8b5ae1c`.
 - GitHub Actions workflow run: [50060713634](https://github.com/m1lk404/TamaTunasToyota/actions/runs/50060713634), name `Deploy Staging Preview`, attempt 1.
 - Job `deploy` completed successfully, including `npm ci`, `npm run check`, `npm test`, staging config preparation, and `Deploy Preview only`.
-- Latest deployment URL: `https://95ebcb58.tama-tunas-toyota-staging.pages.dev`
+- Latest deployment URL: `https://de477cdd.tama-tunas-toyota-staging.pages.dev`
 - Staging alias: `https://staging.tama-tunas-toyota-staging.pages.dev`
 - No `main` or Production deployment occurred.
 
