@@ -20,7 +20,7 @@
     "deploy:staging": "node scripts/deploy-staging.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.65.1",
-    "wrangler": "^4.165.0"
+    "playwright": "^1.66.0",
+    "wrangler": "^4.175.0"
   }
 }
