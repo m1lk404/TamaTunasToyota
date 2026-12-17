@@ -25,6 +25,9 @@ No commit or push was made.
 - `git diff --check`: PASS.
 - Full npm audit: 0 vulnerabilities after updating direct Wrangler and Playwright
   dependencies. Package changes were not committed or deployed.
+- Workflow run 50061993812 failed only on the Turnstile retry UI test:
+  `page.waitForFunction` exceeded 10 seconds in the GitHub runner.
+- The test timeout was increased to 20 seconds and the focused test passed locally.
 - Full staging R2/D1 inventory: 0 R2 objects, 0 D1 photo rows, 1 R2 page, 1 D1
   page, 0 MATCH/MISMATCH/ORPHAN/UNKNOWN exceptions.
 - Inventory report:

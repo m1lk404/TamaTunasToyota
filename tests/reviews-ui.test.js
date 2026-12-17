@@ -106,7 +106,7 @@ test("Turnstile load timeout can be retried in-page and widget callbacks recover
     await page.waitForFunction(
       () => Boolean(window.__turnstileOptions),
       null,
-      { polling: 50, timeout: 10_000 },
+      { polling: 50, timeout: 20_000 },
     );
     assert.equal(challengeRequests, 2);
     assert.equal(mainFrameNavigations, 0);
