@@ -45,7 +45,7 @@ function setReviewStatus(message, isError = false) {
 async function readJsonResponse(response) {
   let payload;
   try {
-    payload = await response.json();
+    payload = JSON.parse(await response.text());
   } catch {
     throw new Error("Respons layanan tidak dapat dibaca.");
   }
